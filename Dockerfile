@@ -5,7 +5,8 @@ COPY package*.json ./
 RUN npm ci
 COPY . .
 # VITE_ vars harus di-bake saat build (client-side)
-ARG VITE_API_URL=http://localhost:8000
+# Jangan beri default di sini — override saat build-time dengan --build-arg
+ARG VITE_API_URL
 ARG VITE_MAX_FILE_MB=10
 ENV VITE_API_URL=$VITE_API_URL
 ENV VITE_MAX_FILE_MB=$VITE_MAX_FILE_MB
