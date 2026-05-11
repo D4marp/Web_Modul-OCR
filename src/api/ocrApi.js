@@ -1,6 +1,16 @@
-const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+const API_URL = (import.meta.env.VITE_API_URL || "").trim().replace(/\/$/, "");
+
+function requireApiUrl() {
+  if (!API_URL) {
+    throw new Error(
+      "VITE_API_URL belum diset. Set di .env (dev) atau build-arg saat docker build."
+    );
+  }
+}
 
 export async function scanImage(file) {
+  requireApiUrl();
+
   const form = new FormData();
   form.append("file", file);
 
@@ -10,8 +20,14 @@ export async function scanImage(file) {
   });
 
   if (!res.ok) {
-    const err = await res.json();
-    throw new Error(err.detail || "Gagal scan gambar");
+    let detail = "Gagal scan gambar";
+    try {
+      const err = await res.json();
+      detail = err.detail || detail;
+    } catch {
+      // Keep default message when response body is not JSON
+    }
+    throw new Error(detail);
   }
 
   return res.json();
