@@ -27,8 +27,10 @@
 
 ## Produksi
 
+- Gunakan file `.env.production` untuk nilai public (akan terbaca saat `npm run build`).
 - Jika frontend diakses lewat HTTPS, set `VITE_API_URL` ke endpoint backend HTTPS.
 - Contoh:
-  ```bash
-   docker build --build-arg VITE_API_URL=http://backend_modul-ocr.paas.hcm-lab.id/ -t ocr-web .
-  ```
+   ```bash
+   VITE_API_URL=http://backend_modul-ocr.paas.hcm-lab.id/
+   VITE_MAX_FILE_MB=10
+   ```
